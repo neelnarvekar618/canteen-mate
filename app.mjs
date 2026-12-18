@@ -1,4 +1,4 @@
-import {menu, stages, read, prepare, place, total, transition} from './queue.mjs';
+import {restoreBackup, menu, stages, read, prepare, place, total, transition} from './queue.mjs';
 const $ = id => document.getElementById(id);
 const key = 'canteen-mate.queue.v1';
 const money = amount => '₹' + amount.toLocaleString('en-IN');
@@ -88,6 +88,14 @@ function ticket(o) {
   card.append(head, element('small', new Date(o.created).toLocaleString('en-IN')));
   for (const i of o.items) card.append(element('p', i.qty + ' × ' + i.name));
   card.append(element('p', money(total(o.items))));
+  const print = button('Print ticket', () => {
+    const copy = card.cloneNode(true);
+    copy.querySelectorAll('button').forEach(b => b.remove());
+    copy.id = 'receipt';
+    document.body.append(copy);
+    try { window.print(); } finally { copy.remove(); }
+  }, 'Print ticket ' + o.id);
+  card.append(print);
   if (o.stage < 3) {
     const actions = element('div', '', 'line');
     const advance = button(['Start prep', 'Mark ready', 'Collect'][o.stage], () =>
@@ -102,6 +110,7 @@ function ticket(o) {
 }
 function render() {
   showCart();
+  $('restore').disabled = state.orders.length > 0;
   const active = state.orders.filter(o => o.stage < 3);
   const closed = state.orders.filter(o => o.stage >= 3);
   const sales = closed.reduce((sum, o) => sum + (o.stage === 3 ? total(o.items) : 0), 0);
@@ -123,11 +132,35 @@ $('export').onclick = () => {
   for (const o of state.orders)
     lines.push([o.id, new Date(o.created).toISOString(), statuses[o.stage],
       o.items.reduce((sum,i) => sum+i.qty,0), total(o.items)].join(','));
+  download('canteen-orders.csv', lines.join('\r\n'), 'text/csv');
+};
+function download(name, data, type) {
   const a = element('a');
-  a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], {type:'text/csv'}));
-  a.download = 'canteen-orders.csv';
+  a.href = URL.createObjectURL(new Blob([data], {type}));
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('backup').onclick = () => {
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  download('canteen-' + stamp + '.json', JSON.stringify({format: 'canteen-mate/v1', queue: state}), 'application/json');
+};
+$('restore').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) {
+    $('status').textContent = 'The backup exceeds 10 MB.';
+    return;
+  }
+  try {
+    const text = await file.text();
+    const next = restoreBackup(state, text);
+    if (confirm('Restore ' + next.orders.length + ' tickets to this empty counter?'))
+      commit(next, 'Backup restored.');
+  } catch {
+    $('status').textContent = 'Restore failed. Use a valid backup on an empty counter.';
+  }
 };
 window.addEventListener('storage', e => { if (e.key === key || e.key === null) load(); });
 showMenu();

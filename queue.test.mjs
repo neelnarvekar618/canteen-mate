@@ -30,3 +30,17 @@ test('corrupt or duplicated data does not load', () => {
   s.orders.push(s.orders[0]);
   for (const raw of ['bad','{}',JSON.stringify(s)]) assert.throws(() => read(raw));
 });
+
+import {restoreBackup} from './queue.mjs';
+test('backup restores queue and next number on an empty device', () => {
+  const queue = place(empty(), {2:3});
+  const backup = JSON.stringify({format:'canteen-mate/v1',queue});
+  assert.deepEqual(restoreBackup(empty(),backup),queue);
+  assert.throws(() => restoreBackup(queue,backup));
+});
+test('unrelated JSON or unsafe item totals cannot be restored', () => {
+  assert.throws(() => restoreBackup(empty(),'{}'));
+  const queue = place(empty(), {1:1});
+  queue.orders[0].items[0].price = Number.MAX_VALUE;
+  assert.throws(() => restoreBackup(empty(),JSON.stringify({format:'canteen-mate/v1',queue})));
+});

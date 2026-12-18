@@ -14,3 +14,9 @@ Run `node --test queue.test.mjs` with Node 20 or later. No build step or package
 - Use a single counter tab. Data stays in browser local storage. Clearing site data removes the ledger. Download the CSV for reporting. It cannot restore tickets.
 - Collected value sums collected orders across the entire local history. It excludes cancellations and is not a payment record.
 - This prototype has no account system, cross-device synchronization, tax calculation or payment integration.
+
+## Counter backups and printing
+
+Use **Back up or restore orders** to download the JSON ledger. On an empty counter select the JSON file, review the ticket count and confirm. A nonempty ledger cannot be replaced or merged. The backup includes ticket history and the next ticket number, excluding the unsubmitted cart. Keep downloaded ledgers private.
+
+Use **Print ticket** on an order card to print one receipt. Use a browser with CSS :has support. CSV exports are for reporting only.

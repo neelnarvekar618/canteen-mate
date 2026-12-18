@@ -19,6 +19,11 @@
  <section><div class="line"><h2>Kitchen queue</h2><button id="export">Export CSV</button></div>
  <div id="queue"></div></section>
  <details><summary>Completed and cancelled tickets</summary><div id="history"></div></details>
+ <details id="tools"><summary>Back up or restore orders</summary>
+   <p>Save a copy of this device’s tickets. Restore is available on an empty counter only.</p>
+   <button id="backup">Download backup</button>
+   <label>Restore backup<input type="file" id="restore" accept=".json,application/json"></label>
+ </details>
 </main>
 <script type="module" src="app.mjs"></script>
 </html>

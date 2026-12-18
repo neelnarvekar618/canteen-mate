@@ -35,3 +35,12 @@ details{margin:24px 0}
 summary{cursor:pointer}
 #status:not(:empty){padding:12px 16px;background:#ffebbd;border-radius:12px}
 @media(max-width:720px){.counter{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}header small{max-width:92px}#menu{grid-template-columns:1fr 1fr}main{padding-top:0}.ticket{padding:14px}}
+#tools p,#tools button,article>button{margin:10px 0}
+#tools label{display:block}
+#restore{max-width:400px;display:block}
+#receipt{display:none}
+@media print{
+  body:has(#receipt)>:not(#receipt){display:none}
+  #receipt{display:block;color:black;border:0;padding:0}
+  #receipt span{background:white}
+}

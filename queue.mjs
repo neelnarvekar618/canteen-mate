@@ -34,17 +34,25 @@ export function read(raw) {
   if (raw === null) return empty();
   const data = JSON.parse(raw);
   const seen = new Set();
-  if (!Number.isSafeInteger(data?.next) || data.next < 1 || !Array.isArray(data.orders))
+  if (!Number.isSafeInteger(data?.next) || data.next < 1 || data.next >= Number.MAX_SAFE_INTEGER || !Array.isArray(data.orders))
     throw Error('Invalid queue.');
   for (const o of data.orders) {
     if (!Number.isSafeInteger(o.id) || o.id < 1 || o.id >= data.next || seen.has(o.id)
         || !Number.isInteger(o.stage) || o.stage < 0 || o.stage > 4
         || !Number.isFinite(o.created) || !Number.isFinite(new Date(o.created).valueOf())
-        || !Array.isArray(o.items) || !o.items.length
-        || o.items.some(i => typeof i.name !== 'string' || !Number.isInteger(i.price)
+        || !Array.isArray(o.items) || !o.items.length || o.items.length > 100
+        || o.items.some(i => typeof i.name !== 'string' || !i.name.trim() || i.name.length > 100 || !Number.isSafeInteger(i.price) || i.price > 1000000
           || i.price < 0 || !Number.isInteger(i.qty) || i.qty < 1 || i.qty > 99))
       throw Error('Invalid order.');
     seen.add(o.id);
   }
   return data;
+}
+
+export function restoreBackup(current, text) {
+  if (current.orders.length) throw Error('Restore requires an empty counter.');
+  const backup = JSON.parse(text);
+  if (backup?.format !== 'canteen-mate/v1' || !backup.queue)
+    throw Error('This is not a Canteen Mate backup.');
+  return read(JSON.stringify(backup.queue));
 }
