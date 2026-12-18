@@ -20,3 +20,7 @@ Run `node --test queue.test.mjs` with Node 20 or later. No build step or package
 Use **Back up or restore orders** to download the JSON ledger. On an empty counter select the JSON file, review the ticket count and confirm. A nonempty ledger cannot be replaced or merged. The backup includes ticket history and the next ticket number, excluding the unsubmitted cart. Keep downloaded ledgers private.
 
 Use **Print ticket** on an order card to print one receipt. Use a browser with CSS :has support. CSV exports are for reporting only.
+
+## Optional browser test
+
+Install Python Playwright and its Chromium browser, then run `python smoke.py`. Set BROWSER_BIN to an installed Chromium executable if needed. This checks the sample menu at phone and desktop widths using isolated browser contexts and a temporary loopback server. It checks print content without sending a physical print job.
