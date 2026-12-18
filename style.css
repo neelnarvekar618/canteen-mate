@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#192f2e;background:#f7f6ef;--green:#095649;--rule:#dddede}
+body,h1,h2,h3,p{margin:0}
+header,main{max-width:1140px;margin:auto;padding:20px 4%}
+header,.brand,.line,.qty{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:1.2rem;font-weight:800;letter-spacing:-.04em}
+.brand span{background:#ffbc58;color:#263828;border-radius:12px;padding:8px;font-size:1rem}
+small{color:#546665}
+h1,h2{font-size:1.32rem;letter-spacing:-.03em}
+button,input{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:12px;background:white;padding:10px 14px}
+button{cursor:pointer;font-weight:600}
+button:hover:not(:disabled){border-color:var(--green);box-shadow:0 3px 8px #09564918}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #db7813;outline-offset:2px}
+input,.primary{width:100%;margin-top:15px}
+.primary{background:var(--green);color:white;border:0}
+.stats,.counter,#menu,#queue,#history{display:grid;gap:12px;margin:16px 0}
+.stats{grid-template-columns:repeat(4,1fr);background:var(--green);color:white;border-radius:18px;padding:20px}
+.stats strong{display:block;font-size:1.55rem}
+.stats small{color:#c6e6da}
+.counter{grid-template-columns:1.7fr 1fr;align-items:start;gap:24px;margin:35px 0}
+#menu,#queue,#history{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+#queue,#history{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}
+#menu button{text-align:left;display:grid;gap:6px;padding:15px}
+#menu b{color:var(--green)}
+.ticket,article{background:white;border:1px solid var(--rule);border-radius:18px;padding:20px}
+#cart .line,#cart p{padding:14px 0;border-bottom:1px dashed var(--rule);margin-bottom:12px}
+.qty button{padding:6px 10px}
+article p{margin:10px 0}
+article.ready{border:2px solid #219463}
+article span{background:#fff0d2;padding:4px 9px;border-radius:10px;font-size:.85rem}
+article .line{flex-wrap:wrap}
+article .primary{margin:0;width:auto}
+details{margin:24px 0}
+summary{cursor:pointer}
+#status:not(:empty){padding:12px 16px;background:#ffebbd;border-radius:12px}
+@media(max-width:720px){.counter{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}header small{max-width:92px}#menu{grid-template-columns:1fr 1fr}main{padding-top:0}.ticket{padding:14px}}

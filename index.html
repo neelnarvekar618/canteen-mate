@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canteen Mate | Counter</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="brand"><span>CM</span>Canteen Mate</div><small>Counter &nbsp; / &nbsp; Local device</small></header>
+<main>
+ <p id="status" role="status"></p>
+ <section class="stats" aria-label="Order summary" id="summary"></section>
+ <div class="counter">
+  <section><h1>New order</h1><input type="search" id="search" aria-label="Search menu" placeholder="Find food or drinks">
+   <div id="menu"></div></section>
+  <section class="ticket"><h2>Current ticket</h2><div id="cart"></div>
+   <div class="line"><strong>Total</strong><strong id="amount">₹0</strong></div>
+   <button class="primary" id="place" disabled>Send to kitchen</button>
+  </section>
+ </div>
+ <section><div class="line"><h2>Kitchen queue</h2><button id="export">Export CSV</button></div>
+ <div id="queue"></div></section>
+ <details><summary>Completed and cancelled tickets</summary><div id="history"></div></details>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
