@@ -1,0 +1,13 @@
+{
+  "name": "canteen-mate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Canteen order queue domain prototype",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
